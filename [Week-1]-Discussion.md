@@ -27,3 +27,15 @@
 - Time over // 틀림
 - 수집형 (이벤트 선물 or 구매) => 점수 상승
 - 랭킹테이블
+
+#### 개발언어리스트
+- Swift
+- Python
+- Java
+- C++
+- C
+- php
+- JavaScript
+- C#
+- Ruby
+- Kotlin
