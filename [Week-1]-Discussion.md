@@ -51,3 +51,4 @@
 - RxSwift
 - FireBase
 - Alamofire
+- SwiftLint
