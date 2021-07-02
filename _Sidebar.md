@@ -2,6 +2,9 @@
 
 [Teck Stack](https://github.com/SinsaStation/FullStackCodingBot/wiki/기술스택)
 
+[Commit Convention](https://github.com/SinsaStation/FullStackCodingBot/wiki/Commit-Convention) / [Branch Strategy](https://github.com/SinsaStation/FullStackCodingBot/wiki/Branch-Strategy)
+
+
 ## Archive 🗂
 [App References](https://github.com/SinsaStation/gameProject/wiki/앱-레퍼런스-저장소)
 
