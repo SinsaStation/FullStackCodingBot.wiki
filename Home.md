@@ -1,4 +1,4 @@
 ## Sinsa Soft
 
-- [Week 1](https://github.com/SinsaStation/gameProject/wiki/%5BWeek-1%5D-Discussion)
-- [Week 2](https://github.com/SinsaStation/gameProject/wiki/%5BWeek-2%5D-Discussion) 
+- [Tech-Stack](https://github.com/SinsaStation/FullStackCodingBot/wiki/%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
+- [Commit Convention]()
