@@ -2,6 +2,8 @@
 
 [Teck Stack](https://github.com/SinsaStation/FullStackCodingBot/wiki/기술스택)
 
+[Ground Rule](https://github.com/SinsaStation/FullStackCodingBot/wiki/Ground-Rule)
+
 [Commit Convention](https://github.com/SinsaStation/FullStackCodingBot/wiki/Commit-Convention) / [Branch Strategy](https://github.com/SinsaStation/FullStackCodingBot/wiki/Branch-Strategy)
 
 
