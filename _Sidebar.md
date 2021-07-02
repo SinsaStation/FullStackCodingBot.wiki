@@ -1,4 +1,7 @@
 ## [HOME 🏠](https://github.com/SinsaStation/gameProject/wiki)
+
+[Teck Stack](https://github.com/SinsaStation/FullStackCodingBot/wiki/기술스택)
+
 ## Archive 🗂
 [App References](https://github.com/SinsaStation/gameProject/wiki/앱-레퍼런스-저장소)
 
