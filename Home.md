@@ -3,4 +3,4 @@
 - [Tech-Stack](https://github.com/SinsaStation/FullStackCodingBot/wiki/%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D)
 - [Commit Convention](https://github.com/SinsaStation/FullStackCodingBot/wiki/Commit-Convention)
 - [Branch Strategy](https://github.com/SinsaStation/FullStackCodingBot/wiki/Branch-Strategy)
-- [Ground Rule]()
+- [Ground Rule](https://github.com/SinsaStation/FullStackCodingBot/wiki/Ground-Rule)
