@@ -60,6 +60,7 @@ final class ButtonController: NSObject {
 }
 ```
 
+
 > 이때 SceneCoordinator 생성하여 진행할지 회의 필요 -> SceneCoordinator로 구현하기로 협의하여 객체생성
 ```swift
 import Foundation
