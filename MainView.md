@@ -1,6 +1,6 @@
 ## 2021-07-05
 
-### Ray
+### ㅇㅅ
 
 #### Step.1
 - MainView 하단의 ViewController 이동 Button을 UIButton으로 생성하고 Horizontal StackView에 배치
