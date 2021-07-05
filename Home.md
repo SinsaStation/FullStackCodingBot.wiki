@@ -6,3 +6,4 @@
 - [Ground Rule](https://github.com/SinsaStation/FullStackCodingBot/wiki/Ground-Rule)
 
 ## Coding History
+- [Main View](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
