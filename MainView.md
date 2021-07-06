@@ -170,3 +170,41 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
     coordinator.transition(to: mainScene, using: .root, animated: false)
 }
 ```
+
+## 2021-07-06
+
+by `Seok`
+
+#### Step.3
+
+> GiftVC & ViewModel 객체 생성 및 CancelButton 기능구현
+- init 시점에서 action을 주입하여 변화에 열려있도록 설계
+```swift
+import Foundation
+import Action
+
+class GiftViewModel: CommonViewModel {
+    
+    let confirmAction: Action<String, Void>
+    let cancelAction: CocoaAction
+    
+    init(sceneCoordinator: SceneCoordinatorType, storage: ItemStorageType, confirmAction: Action<String, Void>? = nil ,cancelAction: CocoaAction? = nil) {
+        
+        self.confirmAction = Action<String, Void> { input in
+            if let action = confirmAction {
+                action.execute(input)
+            }
+            return sceneCoordinator.close(animated: true).asObservable().map{ _ in }
+        }
+        
+        self.cancelAction = CocoaAction {
+            if let action = cancelAction {
+                action.execute(())
+            }
+            return sceneCoordinator.close(animated: true).asObservable().map{ _ in }
+        }
+        
+        super.init(sceneCoordinator: sceneCoordinator, storage: storage)
+    }
+}
+```
