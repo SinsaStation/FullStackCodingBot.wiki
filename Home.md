@@ -12,3 +12,6 @@
 
 ### Game Scene
 - [Perspective View](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
+
+### Animation
+- [Flying Unit](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
