@@ -7,7 +7,8 @@
 
 ## Coding History
 ### Title Scene
-- [Main View](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
+- [Main View&Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
+- [Item View&Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/ItemView)
 
 ### Game Scene
 - [Perspective View](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
