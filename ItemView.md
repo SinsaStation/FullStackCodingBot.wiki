@@ -48,3 +48,23 @@ class ItemStorage: ItemStorageType {
     }
 }
 ```
+
+## 2021-07-06
+
+by `Seok`
+
+#### Step.2
+> ItemCell 클릭하면 해당 정보 mainView에 표시
+- 추후 name, level, money 정보가 필요하여 mainImageView custom으로 수정 예정
+- UICollectionViewDelegateFlowLayout 처리 객체 설정(self)
+
+```swift
+private func setupDelegate() {
+    itemCollectionView.rx.setDelegate(self).disposed(by: rx.disposeBag)
+        
+    itemCollectionView.rx.modelSelected(Unit.self)
+        .subscribe(onNext: { [unowned self] unit in
+            self.mainItemImageView.image = UIImage(named: unit.image)
+        }).disposed(by: rx.disposeBag)
+}
+```
