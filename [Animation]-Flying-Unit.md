@@ -2,7 +2,7 @@
 
 by `Song`
 
-### Step 0 - 애니메이션을 위한 레이어 환경 세팅
+### Step 1 - 애니메이션을 위한 레이어 환경 세팅
 
 <img src=https://user-images.githubusercontent.com/72188416/124595511-1431bb00-de9c-11eb-90ee-bb457a08c6c3.png width=300>
 
@@ -37,7 +37,7 @@ func removeFirstUnit(to direction: Direction) {
     }
 ```
 
-### Step 1 - 왼쪽/오른쪽 고정 위치 + 일직선으로 날리기
+### Step 2 - 각 방향, 씬 바깥으로 날리기
 
 #### 🛠 애니메이션 중심점 잡기
 
@@ -59,12 +59,22 @@ positionAnimation.fromValue = layer.position
 <img src=https://user-images.githubusercontent.com/72188416/124686417-0ddc2700-df0e-11eb-877a-5b2ca7c750ea.gif width=300 align=center>
 
 
-### Step 2 - 왼쪽/오른쪽 범위 안의 랜덤 위치로 날리기
+- rotate, opacity 조정 추가
+- 애니메이션 일괄 그루핑
 
-### Step 3 - 곡선을 그리며 날리기
+```swift
+let totalAnimationGroup = CAAnimationGroup()
+totalAnimationGroup.animations = [rotateAnimation, positionAnimation, opacityAnimation]
+totalAnimationGroup.duration = 1.5
+totalAnimationGroup.timingFunction = CAMediaTimingFunction(name: .easeOut)
+```
+
+`결과 화면`
+
+<img src=https://user-images.githubusercontent.com/72188416/124717645-4ac11180-df40-11eb-8eeb-6a65a95d51b5.gif width=300>
+
+### challenge: Step 3 - 곡선을 그리며 날리기
 
 [심플한 베지어 곡선 미리보기 사이트](https://cubic-bezier.com/#.03,.87,.84,.41)
 
 [심도 깊은 베지어 곡선 미리보기 사이트](https://www.desmos.com/calculator/lvdgnyhkvy?lang=ko)
-
-### Step 4 - 회전 & 크기 & 투명도
