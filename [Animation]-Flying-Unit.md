@@ -51,4 +51,7 @@ func removeFirstUnit(to direction: Direction) {
 
 ### Step 3 - 곡선을 그리며 날리기
 
+[베지어 곡선 미리보기 사이트](https://cubic-bezier.com/#.03,.87,.84,.41)
+
+
 ### Step 4 - 회전 & 크기 & 투명도
