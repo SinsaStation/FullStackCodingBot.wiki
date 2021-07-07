@@ -59,6 +59,11 @@ positionAnimation.fromValue = layer.position
 <img src=https://user-images.githubusercontent.com/72188416/124686417-0ddc2700-df0e-11eb-877a-5b2ca7c750ea.gif width=300 align=center>
 
 
+## 2021-07-07
+
+- 유닛의 최종 위치 조정
+  - perspectiveView(Layer의 superView)의 위쪽 양 끝 `(0,0)` & `(bounds.width, 0)`을 기준점으로 삼고,
+  - 왼쪽으로 보낼 경우 계산된 x 값을 빼고, 오른쪽일 경우 더하여 위치를 잡음
 - rotate, opacity 조정 추가
 - 애니메이션 일괄 그루핑
 
