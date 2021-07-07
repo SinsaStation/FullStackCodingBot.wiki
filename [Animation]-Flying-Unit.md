@@ -39,13 +39,25 @@ func removeFirstUnit(to direction: Direction) {
 
 ### Step 1 - 왼쪽/오른쪽 고정 위치 + 일직선으로 날리기
 
-![step1](https://user-images.githubusercontent.com/72188416/124624898-49e49d00-deb8-11eb-92c0-9101cf716116.gif)
-
 #### 🛠 애니메이션 중심점 잡기
 
-- Layer의 origin을 기준으로 애니메이팅 됨
-   -> 왼쪽 상단 부분이 중심점이 되어 오른쪽으로 날아갈 때, 왼편 치우침 현상 발생
+- Layer의 origin을 fromPosition으로 삼아서 애니메이팅
+   -> 왼쪽 상단 부분이 중심점이 되어서 오른쪽으로 날아갈 때 왼쪽으로 치우치는 현상 발생
 - 유닛의 중심을 애니메이션의 중심점으로 바꿀 필요가 있음
+   -> origin 대신 position을 시작 값으로 삼음
+
+```swift
+positionAnimation.fromValue = layer.position
+```
+
+- position은 Layer의 중앙을 기준으로 형성, origin은 왼쪽 상단 점을 기준으로 형성됨
+
+`before` & `after`
+
+<img src=https://user-images.githubusercontent.com/72188416/124624898-49e49d00-deb8-11eb-92c0-9101cf716116.gif width=300 align=left>
+
+<img src=https://user-images.githubusercontent.com/72188416/124686417-0ddc2700-df0e-11eb-877a-5b2ca7c750ea.gif width=300 align=center>
+
 
 ### Step 2 - 왼쪽/오른쪽 범위 안의 랜덤 위치로 날리기
 
