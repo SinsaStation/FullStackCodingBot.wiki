@@ -49,7 +49,7 @@ class ItemStorage: ItemStorageType {
 }
 ```
 
-## 2021-07-06
+## 2021-07-07
 
 by `Seok`
 
