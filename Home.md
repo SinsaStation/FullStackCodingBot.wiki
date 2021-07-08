@@ -11,7 +11,8 @@
 - [Item View&Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/ItemView)
 
 ## Game Scene
-- [Perspective View](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
+- [Perspective View - Layer Animation](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
+- [Game View](https://github.com/SinsaStation/FullStackCodingBot/wiki/Game-View)
 
 ### Animation
 - [Flying Unit](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
