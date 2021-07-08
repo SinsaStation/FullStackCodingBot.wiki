@@ -68,3 +68,67 @@ private func setupDelegate() {
         }).disposed(by: rx.disposeBag)
 }
 ```
+
+## 2021-07-08
+
+by `Seok`
+
+#### Step.3
+> ItemViewModel 로직구현
+```swift
+func bindViewModel() {
+        
+    viewModel.itemStorage
+        .drive(itemCollectionView.rx.items(cellIdentifier: ItemCell.identifier, cellType: ItemCell.self)) { [unowned self] row, unit, cell in
+            if row == 0 { self.setupItemInfomation(from: unit) }
+            cell.configure(unit: unit)
+        }.disposed(by: rx.disposeBag)
+        
+    viewModel.isPossibleToLevelUp
+        .subscribe(onNext: { [unowned self] levelUp in
+            self.observeLevelUpButton(levelUp)
+        }).disposed(by: rx.disposeBag)
+        
+    cancelButton.rx.action = viewModel.cancelAction
+}
+```
+
+#### Step4.
+> MainItemCustomView 생성(xib)
+- background image는 임의로 지정
+```swift
+import UIKit
+
+final class MainItemView: UIView {
+    
+    @IBOutlet var contentView: UIView!
+    @IBOutlet weak var backgroundImageView: UIImageView!
+    @IBOutlet weak var itemImageView: UIImageView!
+    @IBOutlet weak var levelLabel: UILabel!
+    @IBOutlet weak var nameLabel: UILabel!
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        loadXib()
+    }
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        loadXib()
+    }
+    
+    func configure(_ info: Unit) {
+        itemImageView.image = UIImage(named: info.image)
+        nameLabel.text = info.image
+        levelLabel.text = "\(info.level)"
+    }
+    
+    private func loadXib() {
+        let name = String(describing: type(of: self))
+        Bundle.main.loadNibNamed(name, owner: self, options: nil)
+        addSubview(contentView)
+        contentView.frame = self.bounds
+        contentView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    }
+}
+```
