@@ -16,9 +16,26 @@ by `Song`
 
 ### Step 2 - 남은 시간을 나타내는 time bar 만들기 
 
-> `고려한 방식`
-> 1. UIProgressBar 활용하기
-> 2. UIVIew + CALayer를 통해 커스텀 구현
+> UIProgressView 활용하기
 
+- AutoLayout height constraints를 조정하여 progressView 높이 변경
+- 모서리 눌림 현상 발생
+
+<img width="362" alt="눌린 진행바" src="https://user-images.githubusercontent.com/72188416/125012033-752bdf80-e0a4-11eb-8ee8-c08003e9e700.png">
+
+- progressView를 subclassing, layoutSubviews를 override하여 layer의 mask를 새로 그려주는 것으로 해결
+
+```swift
+override func layoutSubviews() {
+    super.layoutSubviews()
+  	let cornerRadius = self.bounds.height * 0.5 // 둥근 모서리
+    let maskLayerPath = UIBezierPath(roundedRect: self.bounds, cornerRadius: cornerRadius)
+    let maskLayer = CAShapeLayer()
+    maskLayer.frame = self.bounds
+    maskLayer.path = maskLayerPath.cgPath
+    self.layer.mask = maskLayer
+}
+```
+<img width="362" alt="모서리를 둥글게 둥글게" src="https://user-images.githubusercontent.com/72188416/125013802-76124080-e0a7-11eb-8e5c-542839bef71e.png">
 
 
