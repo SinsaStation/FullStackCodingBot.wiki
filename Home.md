@@ -13,6 +13,7 @@
 ## Game Scene
 - [Perspective View & Layer](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
 - [Game View](https://github.com/SinsaStation/FullStackCodingBot/wiki/Game-View)
+- [Scene Control](https://github.com/SinsaStation/FullStackCodingBot/wiki/Game-Scene-Control)
 
 ### Animation
 - [Flying Unit](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
