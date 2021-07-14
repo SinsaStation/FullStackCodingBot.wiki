@@ -141,3 +141,29 @@ by `Seok`
 - ViewController Update 이슈 수정완료
 - ViewModel 중복 코드 삭제
 - ViewModel -> ViewController Observer 코드 수정
+```swift
+func bindViewModel() {
+        
+    viewModel.itemStorage
+        .drive(itemCollectionView.rx.items(cellIdentifier: ItemCell.identifier, cellType: ItemCell.self)) { _, unit, cell in
+            cell.configure(unit: unit)
+        }.disposed(by: rx.disposeBag)
+        
+    viewModel.isPossibleToLevelUp
+        .subscribe(onNext: { [unowned self] levelUp in
+            self.observeLevelUpButton(levelUp)
+        }).disposed(by: rx.disposeBag)
+        
+    viewModel.selectedUnit
+        .subscribe(onNext: { [unowned self] unit in
+            self.setupItemInfomation(from: unit)
+        }).disposed(by: rx.disposeBag)
+        
+    viewModel.money
+        .map {String($0)}
+        .drive(mainItemView.availableMoneyLabel.rx.text)
+        .disposed(by: rx.disposeBag)
+                
+    cancelButton.rx.action = viewModel.cancelAction
+}
+```
