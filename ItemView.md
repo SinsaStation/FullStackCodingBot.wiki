@@ -132,3 +132,12 @@ final class MainItemView: UIView {
     }
 }
 ```
+
+## 2021-07-14
+
+by `Seok`
+
+#### Step.5
+- ViewController Update 이슈 수정완료
+- ViewModel 중복 코드 삭제
+- ViewModel -> ViewController Observer 코드 수정
