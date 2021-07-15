@@ -9,6 +9,7 @@
 
 ## References 🗂
 [iPhone Size Guide](https://www.paintcodeapp.com/news/ultimate-guide-to-iphone-resolutions)
+
 [App References](https://github.com/SinsaStation/gameProject/wiki/앱-레퍼런스-저장소)
 
 ## Discussion 💬
