@@ -242,6 +242,26 @@ func instantiate(from storyboard: String) -> UIViewController
 - Swith Case에서 처리해야하는 VC 이동 코드 증가로 인하여 cyclomatic_complexity 경고
 - 일단 Lint 경고를 무시하도록 처리하였지만, 추후 sceneCoordinator 또는 Method 분리를 고려하여 수정해야 함
 
+> StoryboardType enum타입 생성
+```swift
+import Foundation
+
+enum StoryboardType {
+    case main
+    case game
+    
+    var name: String {
+        switch self {
+        case .main:
+            return "Main"
+        case .game:
+            return "Game"
+        }
+    }
+}
+```
+- 파라미터 타입을 한정적(안정성 고려)으로 사용하기 위해 static let이 아닌 case로 구현
+
 #### Step.5
 > GhostTypewriter 라이브러리 추가
 ```swift
