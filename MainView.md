@@ -208,3 +208,36 @@ class GiftViewModel: CommonViewModel {
     }
 }
 ```
+
+## 2021-07-15
+
+by `Seok`
+
+#### Step.4
+> SceneCoordinator Transition Method Refactoring
+```swift
+import Foundation
+import RxSwift
+
+protocol SceneCoordinatorType {
+    
+    @discardableResult
+    func transition(to scene: Scene, using style: TransitionStyle, with type: StoryboardType, animated: Bool) -> Completable
+    
+    @discardableResult
+    func close(animated: Bool) -> Completable
+    
+    @discardableResult
+    func toMain(animated: Bool) -> Completable
+}
+```
+- 기존에 없던 StoryboardType을 파라미터로 추가
+- Scene에서 불필요하게 중복으로 Storyboard 생성했던 코드 삭제
+
+> Disable SwiftLint Waring 
+```swift
+// swiftlint:disable:next cyclomatic_complexity
+func instantiate(from storyboard: String) -> UIViewController
+```
+- Swith Case에서 처리해야하는 VC 이동 코드 증가로 인하여 cyclomatic_complexity 경고
+- 일단 Lint 경고를 무시하도록 처리하였지만, 추후 sceneCoordinator 또는 Method 분리를 고려하여 수정해야 함
