@@ -241,3 +241,29 @@ func instantiate(from storyboard: String) -> UIViewController
 ```
 - Swith Case에서 처리해야하는 VC 이동 코드 증가로 인하여 cyclomatic_complexity 경고
 - 일단 Lint 경고를 무시하도록 처리하였지만, 추후 sceneCoordinator 또는 Method 분리를 고려하여 수정해야 함
+
+#### Step.5
+> GhostTypewriter 라이브러리 추가
+```swift
+import UIKit
+import GhostTypewriter
+
+final class MainViewController: UIViewController, ViewModelBindableType {
+    
+    var viewModel: MainViewModel!
+    @IBOutlet var buttonController: MainButtonController!
+    @IBOutlet weak var titleLabel: TypewriterLabel!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        titleLabel.startTypewritingAnimation()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        titleLabel.restartTypewritingAnimation()
+    }
+}
+```
+- titleLabel animation 효과 추가
+- 다른 VC로 이동 후, mainVC로 돌아올때 animationRestart 호출(viewWillAppear)
