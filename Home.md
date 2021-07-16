@@ -9,6 +9,7 @@
 ## Title Scene
 - [Main View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
 - [Item View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/ItemView)
+- [Apple Game Center](https://github.com/SinsaStation/FullStackCodingBot/wiki/Apple-Game-Center)
 
 ## Game Scene
 - [Perspective View & Layer](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
