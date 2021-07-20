@@ -3,7 +3,7 @@
 by `Seok`
 
 #### Step.1
-> AppDelegate에서 광고 setup
+> CocoaPods 추가 및 AppDelegate에서 광고 setup
 - 구글 애드몹 계정생성
 - Test App 등록
 - GAD ID 발급
