@@ -39,3 +39,29 @@ override func layoutSubviews() {
 <img width="362" alt="모서리를 둥글게 둥글게" src="https://user-images.githubusercontent.com/72188416/125013802-76124080-e0a7-11eb-8e5c-542839bef71e.png">
 
 
+## 2021-07-16
+
+by `Song`
+
+### Step 3
+> 게임 난이도 조정
+- 기존 고정 난이도 기준을, memberCount에 따라 동적으로 변경
+
+```swift
+func isTimeToLevelUp() -> Bool {
+        
+    guard memberCount < GameSetting.maxUnitCount else { return false }
+        
+    switch memberCount {
+
+    case 2:
+        return answerCount >= memberCount * 20
+    case 3:
+        return answerCount >= memberCount * 30
+    case 4:
+        return answerCount >= memberCount * 50
+    default:
+        return answerCount >= memberCount * 60
+    }
+}
+```
