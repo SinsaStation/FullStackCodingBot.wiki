@@ -10,6 +10,9 @@
 
 ## FireBase
 - 로그인 처리
+- Credential 받아서 Storage -> FireBase로 이전
 
 ## GameCenter
-- 
+- 로그인 안됐을 경우 Alert -> Apple Game Center Login 유도
+- Ranking Button -> Apple Game Center Login 창 띄우기
+- Rank Info
