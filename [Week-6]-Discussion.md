@@ -28,5 +28,5 @@
 ## 추후 회의내용
 - bgm
 - setting button(VC)
-- story
-- how to game
+- story(main)
+- how to game(start game)
