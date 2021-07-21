@@ -17,8 +17,9 @@
 - Ranking Button -> Apple Game Center Login 창 띄우기
 - Rank Info
 
-## ItemVC
-- 뷰 디자인
+## 디자인
+- Item VC
+- Font
 
 ## Issue
 - Game 언어 플리커 현상
