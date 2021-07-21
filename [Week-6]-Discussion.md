@@ -16,3 +16,10 @@
 - 로그인 안됐을 경우 Alert -> Apple Game Center Login 유도
 - Ranking Button -> Apple Game Center Login 창 띄우기
 - Rank Info
+
+## ItemVC
+- 뷰 디자인
+
+## Issue
+- Game 언어 플리커 현상
+- 잠금화면 -> animation 정지
