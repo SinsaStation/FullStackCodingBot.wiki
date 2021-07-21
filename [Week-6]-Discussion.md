@@ -29,3 +29,4 @@
 - bgm
 - setting button(VC)
 - story
+- how to game
