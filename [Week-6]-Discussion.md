@@ -29,4 +29,5 @@
 - bgm
 - setting button(VC)
 - story(main)
-- how to game(start game)
+- how to game(start game // 다시보지않기)
+- game start count
