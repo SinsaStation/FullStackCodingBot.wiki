@@ -24,3 +24,8 @@
 ## Issue
 - Game 언어 플리커 현상
 - 잠금화면 -> animation 정지
+
+## 추후 회의내용
+- bgm
+- setting button(VC)
+- story
