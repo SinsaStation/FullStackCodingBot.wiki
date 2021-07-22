@@ -9,7 +9,7 @@
 ## Title Scene
 - [Main View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
 - [Item View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/ItemView)
-- [Reward & Ads](https://github.com/SinsaStation/FullStackCodingBot/wiki/Google-Ads)
+- [Reward & Ads](https://github.com/SinsaStation/FullStackCodingBot/wiki/Reward-&-Ads)
 
 ## Game Scene
 - [Perspective View & Layer](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
