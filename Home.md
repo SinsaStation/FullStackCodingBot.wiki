@@ -18,7 +18,7 @@
 
 ## BE
 - [Apple Game Center](https://github.com/SinsaStation/FullStackCodingBot/wiki/Apple-Game-Center)
-- [Firebase]()
+- [Firebase](https://github.com/SinsaStation/FullStackCodingBot/wiki/Firebase)
 
 ### Animation
 - [Flying Units](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
