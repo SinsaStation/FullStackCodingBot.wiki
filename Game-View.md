@@ -41,7 +41,7 @@ override func layoutSubviews() {
 
 ## 2021-07-16
 
-by `Song`
+by `seok`
 
 ### Step 3
 > 게임 난이도 조정
