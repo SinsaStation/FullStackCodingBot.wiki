@@ -20,6 +20,8 @@ by `Seok`
 by `Seok`
 
 #### Step.3
+> Apple Game Center Login
+- 정상 로그인 시(isAuthenticated) Firebase Data 가져오도록 viewmodel 메서드 호출
 
 ```swift
 private func setupAppleGameCenterLogin() {
@@ -44,6 +46,12 @@ private func setupAppleGameCenterLogin() {
     }
 }
 ```
+
+> viewModel이 가지고있는 firebase data 가져오는 메서드
+- firebase에서 데이터를 가져오기 전에 itemVC로 이동하면 정보가 나타지 않는 오류
+- coreData활용하여 Local Storage와 data 연동하도록 개선필요
+- error 처리 필요
+
 ```swift
 func getUserInformation(from uuid: String) {
     database.initializeDatabase(uuid)
