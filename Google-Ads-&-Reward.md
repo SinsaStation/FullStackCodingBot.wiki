@@ -122,7 +122,8 @@ func giftTaken(_ takenGift: Int) {
 ```
 
 `Reward View`
-<img src=https://user-images.githubusercontent.com/72188416/126631005-5d7d8d11-fa46-4f44-8195-c3ca76b2932f.jpeg width=300>
+
+<img src=https://user-images.githubusercontent.com/72188416/126631005-5d7d8d11-fa46-4f44-8195-c3ca76b2932f.jpeg width=250>
 
 #### Step.4
 
