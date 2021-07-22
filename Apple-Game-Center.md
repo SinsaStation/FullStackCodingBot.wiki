@@ -15,6 +15,12 @@ by `Seok`
 - identifier 접근 권한이 없어서 team 계정으로 설정하지 못해서 생기는 문제
 - 차주 수요일 오프라인 미팅 시에 해결 예정
 
+## 2021-07-22
+
+by `Seok`
+
+#### Step.3
+
 ```swift
 private func setupAppleGameCenterLogin() {
     GKLocalPlayer.local.authenticateHandler = { gcViewController, error in
