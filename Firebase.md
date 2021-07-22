@@ -3,6 +3,9 @@
 by `Seok`
 
 #### Step.1
+> Firebase관리 객체 생성
+- 첫 로그인 유저(!snapshot.exists())의 경우 default values 넣어주는 메서드 추가
+- 화면에 보여줄 정보 firebase에서 가져오는 메서드 추가
 
 ```swift
 import Foundation
@@ -46,6 +49,11 @@ final class DatabaseManager: DatabaseManagerType {
     }
 }
 ```
+
+> Firebase와 통신하기 위한 Data 형식을 바꿔주는 객체 생성
+- Firebase에 객체 저장을 위해 특정형태로(NSString, NSDictionary ...) 변경필요
+- Firebase에서 가져온 데이터를 필요한 객체(Unit)으로 변경필요
+
 ```swift
 import Foundation
 import Firebase
