@@ -127,5 +127,20 @@ func giftTaken(_ takenGift: Int) {
 
 #### Step.4
 
-- 하루 단위 광고 개수 갱신 
+- AdStorage에 마지막 업데이트 날짜 저장
+- 현재 날짜가 업데이트 날짜보다 최신이라면 광고를 새로 업데이트함 
+
+```swift
+private var lastUpdate: Date
+
+private func isUpdatable() -> Bool {
+    let today = Date()
+    let isUpdated = Calendar.current.isDate(today, inSameDayAs: lastUpdate)
+    lastUpdate = today
+    return !isUpdated
+}
+```
+
+
+#### Step.5
 - FireBase 연동
