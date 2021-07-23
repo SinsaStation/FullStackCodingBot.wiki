@@ -99,5 +99,8 @@ by `Seok`
 
 #### Step.2
 > Storage 구조 수정
+- Storage 데이터 불러오는 속도 개선을 위한 구조 수정
+- 앱 서비스 안정성(네트워크 불안정 등으로 부터)을 위한 구조 수정
+- DB I/O 최소화를 위한 구조 수정
 
-<img width="959" alt="스크린샷 2021-07-23 오후 12 44 38" src="https://user-images.githubusercontent.com/74946802/126735263-709e3229-9ce0-4e78-ab7b-5bf4d410bc60.png">
+<img width="951" alt="스크린샷 2021-07-23 오후 12 47 58" src="https://user-images.githubusercontent.com/74946802/126735334-b1ab0632-ac7d-4732-b84e-9ac8994d6ea3.png">
