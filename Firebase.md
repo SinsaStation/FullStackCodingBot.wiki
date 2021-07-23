@@ -93,3 +93,11 @@ final class FirebaseDataManager {
     }
 }
 ```
+## 2021-07-23
+
+by `Seok`
+
+#### Step.2
+> Storage 구조 수정
+
+<img width="959" alt="스크린샷 2021-07-23 오후 12 44 38" src="https://user-images.githubusercontent.com/74946802/126735263-709e3229-9ce0-4e78-ab7b-5bf4d410bc60.png">
