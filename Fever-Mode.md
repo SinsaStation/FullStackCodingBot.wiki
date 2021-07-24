@@ -2,14 +2,10 @@
 
 by `Song`
 
-### Step 1 - Color Set
+### Step 1 - Logic
 
-> 각 Unit의 고유 컬러 값 지정
+> 연속 입력 성공 시 피버 모드로 진입
 
-### Step 2 - Static Gradient
+### Step 2 - View
 
-> 움직이지 않는 일반 그래디언트 생성
-
-### Step 3 - Animate
-
-> 중앙에서 바깥으로 퍼져나가는 애니메이션 생성
+> 피버 모드 진입 시 전용 Time View 노출
