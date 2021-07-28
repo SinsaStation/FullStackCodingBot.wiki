@@ -14,6 +14,8 @@
 
 ## Discussion 💬
 
+[Jul 28](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-7%5D-Discussion)
+
 [Jul 21](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-6%5D-Discussion)
 
 [Jul 14](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-5%5D-Discussion)
