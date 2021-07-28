@@ -113,6 +113,7 @@ by `Seok`
 #### Step.3
 > background진입 / app 종료 시에 firebase에 데이터 저장
 - 네트워크와 잦은 접촉을 막기위해 coredata에 먼저 저장
+  - 무료서버이기 때문에 잦은 접촉은 네트워크 error유발 가능성이 있음, 네트워크 불안정시에도 data 보존을 위해 coredata에 먼저 저장
 - 백그라운드 진입 또는 앱 종료시에 해당 데이터를 firebase에 저장
 - app을 실행할 때는 firebase로 부터 storedData fetch
 
@@ -159,7 +160,46 @@ final class DatabaseManager: DatabaseManagerType {
 
 ```
 
-> DataFormat을 맞추기 위해 DataFormatManager 객체 생성
+> DataFormat을 맞추기 위해 DataFormatManager 객체 메서드 추가 및 DTO 생성
+```swift
+import Foundation
+
+struct UnitInformation: Decodable {
+    let info: [String: String]
+    
+    enum Codingkeys: String, CodingKey {
+        case info
+    }
+    
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: Codingkeys.self)
+        let decodedInfo = try container.decode([String: String].self, forKey: .info)
+        info = decodedInfo
+    }
+}
+
+struct AdsInformation: Codable {
+    let ads: [Bool]
+    let lastUpdated: Date
+    let gift: Int?
+    
+    static func empty() -> AdsInformation {
+        return AdsInformation(ads: [], lastUpdated: Date(), gift: nil)
+    }
+}
+
+struct NetworkDTO: Codable {
+    let units: [Unit]
+    let money: Int
+    let score: Int
+    let ads: AdsInformation
+    
+    static func empty() -> NetworkDTO {
+        return NetworkDTO(units: [], money: 0, score: 0, ads: AdsInformation.empty())
+    }
+}
+
+```
 ```swift
 import Foundation
 import Firebase
