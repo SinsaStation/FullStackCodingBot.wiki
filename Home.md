@@ -24,6 +24,8 @@
 ## BE
 - [Apple Game Center](https://github.com/SinsaStation/FullStackCodingBot/wiki/Apple-Game-Center)
 - [Firebase](https://github.com/SinsaStation/FullStackCodingBot/wiki/Firebase)
+- [CoreData]()
+- [UserDefaults]()
 
 ## Unit Test
 - [Storage Test](https://github.com/SinsaStation/FullStackCodingBot/wiki/Storage-Test)
