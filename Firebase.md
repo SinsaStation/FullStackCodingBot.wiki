@@ -105,3 +105,107 @@ by `Seok`
 - 하기 구조를 바탕으로 기존 코드 수정 필요
 
 <img width="951" alt="스크린샷 2021-07-23 오후 12 47 58" src="https://user-images.githubusercontent.com/74946802/126735334-b1ab0632-ac7d-4732-b84e-9ac8994d6ea3.png">
+
+## 2021-07-28
+
+by `Seok`
+
+#### Step.3
+> background진입 / app 종료 시에 firebase에 데이터 저장
+- 네트워크와 잦은 접촉을 막기위해 coredata에 먼저 저장
+- 백그라운드 진입 또는 앱 종료시에 해당 데이터를 firebase에 저장
+- app을 실행할 때는 firebase로 부터 storedData fetch
+
+```swift
+import Foundation
+import RxSwift
+import Firebase
+
+final class DatabaseManager: DatabaseManagerType {
+    
+    private var ref: DatabaseReference
+    private let uid = Auth.auth().currentUser?.uid ?? ""
+    let data = [Unit]()
+    
+    init(_ ref: DatabaseReference) {
+        self.ref = ref
+    }
+    
+    func updateDatabase(_ info: NetworkDTO) {
+        let unitData = DataFormatManager.transformToString(info.units)
+        let moneyData = DataFormatManager.transformToString(info.money)
+        let scoreData = DataFormatManager.transformToString(info.score)
+        let adsData = DataFormatManager.transformToString(info.ads)
+        ref.child("users").child(uid).setValue(["info": ["units": unitData, "money": moneyData, "score": scoreData, "ads": adsData]])
+    }
+    
+    @discardableResult
+    func getFirebaseData() -> Observable<NetworkDTO> {
+        Observable.create { [unowned self] observer in
+            self.ref.child("users").child(uid).getData { error, snapshot in
+                if let error = error {
+                    observer.onError(error)
+                }
+                
+                if let data = snapshot.value as? [String: Any] {
+                    observer.onNext(DataFormatManager.transformToLocalData(data))
+                    observer.onCompleted()
+                }
+            }
+            return Disposables.create()
+        }
+    }
+}
+
+```
+
+> DataFormat을 맞추기 위해 DataFormatManager 객체 생성
+```swift
+import Foundation
+import Firebase
+
+final class DataFormatManager {
+    
+    static func transformToLocalData(_ data: [String: Any]) -> NetworkDTO {
+        
+        do {
+            let jsonData = try JSONSerialization.data(withJSONObject: data, options: [])
+            let info = try JSONDecoder().decode(UnitInformation.self, from: jsonData)
+            let units = try JSONDecoder().decode([Unit].self, from: Data(info.info["units"]!.utf8))
+            let money = try JSONDecoder().decode(Int.self, from: Data(info.info["money"]!.utf8))
+            let score = try JSONDecoder().decode(Int.self, from: Data(info.info["score"]!.utf8))
+            let ads = try JSONDecoder().decode(AdsInformation.self, from: Data(info.info["ads"]!.utf8))
+            let result = NetworkDTO(units: units, money: money, score: score, ads: ads)
+            return result
+        } catch let error {
+            print(error)
+        }
+        
+        return NetworkDTO.empty()
+    }
+    
+    static func transformToString<T: Encodable>(_ data: T) -> String? {
+        do {
+            let encodedData = try JSONEncoder().encode(data)
+            let storedData = String(data: encodedData, encoding: .utf8)
+            return storedData
+        } catch let error {
+            print(error)
+        }
+        
+        return ""
+    }
+    
+    static func transformToUnit(_ info: ItemInformation) -> Unit {
+        let uuid = Int(info.uuid)
+        let image = info.image ?? ""
+        let level = Int(info.level)
+        return Unit(uuid: uuid, image: image, level: level)
+    }
+    
+    static func transformToMoney(_ info: MoneyInformation) -> Int {
+        return Int(info.myMoney)
+    }
+}
+
+```
