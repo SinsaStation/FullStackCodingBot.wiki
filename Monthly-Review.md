@@ -4,9 +4,9 @@
 - [ ] SettingVC 및 Button -> seok
 - [ ] background music -> song
 - [ ] story -> team
-- [ ] 종료Button 및 종료시 Firebase 저장 연동 -> seok
+- [x] 종료Button 및 종료시 Firebase 저장 연동 -> seok : 종료 Button은 iOS앱 스타일에 적절하지 않아 구현X
 - [ ] label 라이브러리 제거 후 layer로 변경 -> song
-- [ ] Storage 정보 불러오기 완료됐을 때, button 누르도록 loading vc 구현 -> seok
+- [x] Storage 정보 불러오기 완료됐을 때, button 누르도록 loading vc 구현 -> seok : 완료
 
 ### ItemScene
 - [ ] label 라이브러리 제거 후 layer로 변경 -> song
