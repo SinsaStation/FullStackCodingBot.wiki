@@ -4,7 +4,7 @@
 - [Commit Convention](https://github.com/SinsaStation/FullStackCodingBot/wiki/Commit-Convention)
 - [Branch Strategy](https://github.com/SinsaStation/FullStackCodingBot/wiki/Branch-Strategy)
 - [Ground Rule](https://github.com/SinsaStation/FullStackCodingBot/wiki/Ground-Rule)
-- [Short Interviews]()
+- [Short Interviews](https://github.com/SinsaStation/FullStackCodingBot/wiki/Short-Interviews)
 
 # Coding History
 ## Title Scene
