@@ -1,3 +1,3 @@
-[RxSwift](https://github.com/SinsaStation/FullStackCodingBot/wiki/RxSwift). 
-[SwiftLint](https://github.com/SinsaStation/FullStackCodingBot/wiki/SwiftLint). 
-[MVVM]()
+- [RxSwift](https://github.com/SinsaStation/FullStackCodingBot/wiki/RxSwift)
+- [SwiftLint](https://github.com/SinsaStation/FullStackCodingBot/wiki/SwiftLint)
+- [MVVM](https://github.com/SinsaStation/FullStackCodingBot/wiki/MVVM)
