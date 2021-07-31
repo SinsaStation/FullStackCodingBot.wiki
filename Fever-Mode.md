@@ -56,7 +56,7 @@ enum GameSetting {
 
 - Timer Mode 변경 시 Start / Stop하도록 구현
 - CAKeyframeAnimation로 배경 색상 애니메이트
-- Pause & GameOver Scene에서 생성한 ReplicateAnimationView를 subclassing하여 재사용
+- Pause & GameOver Scene에서 생성한 [ReplicateAnimationView](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Replicate-Animation)를 subclassing하여 재사용
 
 ```swift
 final class GameBackgroundView: ReplicateAnimationView {
@@ -72,4 +72,7 @@ final class GameBackgroundView: ReplicateAnimationView {
     }
 }
 ```
+
+
+`결과`
 
