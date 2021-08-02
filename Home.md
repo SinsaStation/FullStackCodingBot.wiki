@@ -30,3 +30,6 @@
 
 ## Unit Test
 - [Storage Test](https://github.com/SinsaStation/FullStackCodingBot/wiki/Storage-Test)
+
+## Common
+- [Sound Control](https://github.com/SinsaStation/FullStackCodingBot/wiki/Sound-Control)
