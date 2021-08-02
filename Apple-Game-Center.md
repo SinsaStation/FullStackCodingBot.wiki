@@ -63,3 +63,12 @@ func getUserInformation(from uuid: String) {
         }).disposed(by: rx.disposeBag)
 }
 ```
+
+## 2021-08-02
+
+by `Seok`
+
+#### Step.4
+> Apple Game Center Login 체크 기능 viewModel로 이전
+- viewController가 불필요하게 앱의 로직을 가지고 있던 부분을 viewModel로 이전
+- Apple Game Center logout 후에 접속하면 무한로딩되던 bug fix
