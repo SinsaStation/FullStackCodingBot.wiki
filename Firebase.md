@@ -249,3 +249,37 @@ final class DataFormatManager {
 }
 
 ```
+
+## 2021-08-02
+
+by `Seok`
+
+#### Step.4
+> 메서드 refactoring
+- 기존 UserDefaults가 확인했던 hasLaunchedOnce 기능을 firebase로 이전
+- 이전하면서 initValues 메서드 firebase에서 기능 구현 필요
+- 아래와 같이 로그인정보 확인하여 어떤 data를 return할지 변경하는 코드로 로직 수정
+```swift
+@discardableResult
+func getFirebaseData() -> Observable<NetworkDTO> {
+    Observable.create { [unowned self] observer in
+        self.ref.child("users").child(uid).getData { error, snapshot in
+            if let error = error {
+                observer.onError(error)
+            }
+                
+            if !snapshot.exists() {
+                let initData = NetworkDTO(units: Unit.initialValues(), money: 0, score: 0, ads: AdsInformation.empty())
+                observer.onNext(initData)
+                observer.onCompleted()
+            }
+                
+            if let data = snapshot.value as? [String: Any] {
+                observer.onNext(DataFormatManager.transformToLocalData(data))
+                observer.onCompleted()
+            }
+        }
+        return Disposables.create()
+    }
+}
+```
