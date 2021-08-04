@@ -18,9 +18,10 @@
 - [Scene Control](https://github.com/SinsaStation/FullStackCodingBot/wiki/Game-Scene-Control)
 - [Fever Mode](https://github.com/SinsaStation/FullStackCodingBot/wiki/Fever-Mode)
 
-### Animation
+## Animation
 - [Flying Units](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
 - [Paused/GameOver Replicates](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Replicate-Animation) 
+- [Text Animations](https://github.com/SinsaStation/FullStackCodingBot/wiki/Text-Animation)
 
 ## BE
 - [Apple Game Center](https://github.com/SinsaStation/FullStackCodingBot/wiki/Apple-Game-Center)
