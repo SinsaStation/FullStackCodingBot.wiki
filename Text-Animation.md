@@ -50,8 +50,9 @@ private func adjustFrameToCenter(for fullText: String) {
     let lineCount = fullText.components(separatedBy: "\n").count
     let fontHeight = font.capHeight
     let totalTextHeight = fontHeight * CGFloat(lineCount)
-    let yOffset = (layer.bounds.size.height-totalTextHeight*1.5)/2 // Position이 아닌 Origin이기 때문에 전체 텍스트 높이의 반만큼 더 위로 올려 줌
-    textLayer.frame = textLayer.frame.offsetBy(dx: 0, dy: yOffset)
+    let yPosition = (layer.bounds.size.height-totalTextHeight*1.5)/2 // Position이 아닌 Origin이기 때문에 전체 텍스트 높이의 반만큼 더 위로 올려 줌
+    let newOrigin = CGPoint(x: 0, y: yPosition)
+    textLayer.frame = CGRect(origin: newOrigin, size: textLayer.frame.size)
 }
 ```
 
