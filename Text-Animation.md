@@ -172,24 +172,7 @@ final class TypeWriterView: TextPresentView {
     }
     
     private func startTyping(text fullText: String) {
-        let letters = fullText.map { String($0) }
-        
-        (0..<letters.count).forEach { [weak self] count in
-            let currentDelay = delayPerLetter * Double(count)
-            
-            Timer.scheduledTimer(withTimeInterval: currentDelay, repeats: false) { _ in
-                self?.changeText(for: count, with: letters)
-            }
-        }
-    }
-    
-    private func changeText(for count: Int, with letters: [String]) {
-        let currentText = text(for: count, with: letters)
-        textLayer.string = currentText
-    }
-
-    private func text(for currentCount: Int, with letters: [String]) -> String {
-        return (0...currentCount).map { letters[$0] }.joined()
+        // 상세 코드 생략
     }
 }
 ```
@@ -206,11 +189,7 @@ final class FadeInTextView: TextPresentView {
     }
 
     private func newFadeInAnimation(for duration: Double) -> CAKeyframeAnimation {
-        let animation = CAKeyframeAnimation(keyPath: opacityKey)
-        animation.duration = duration
-        animation.values = [0.0, 1.0]
-        animation.timingFunction = CAMediaTimingFunction.init(name: .easeOut)
-        return animation
+        // 상세 코드 생략
     }
 }
 ```
