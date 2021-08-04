@@ -22,6 +22,7 @@
 - [Flying Units](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Flying-Unit)
 - [Paused/GameOver Replicates](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BAnimation%5D-Replicate-Animation) 
 - [Text Animations](https://github.com/SinsaStation/FullStackCodingBot/wiki/Text-Animation)
+- [Layout Layers](https://github.com/SinsaStation/FullStackCodingBot/wiki/Layout-Layers)
 
 ## BE
 - [Apple Game Center](https://github.com/SinsaStation/FullStackCodingBot/wiki/Apple-Game-Center)
