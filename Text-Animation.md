@@ -42,11 +42,11 @@ private func text(for currentCount: Int, with letters: [String]) -> String {
 
 ```swift
 func startTyping(text fullText: String, duration: Double) {
-    adjustFrameToCenter(for: fullText)
+    adjustTextLayerFrameToCenter(for: fullText)
     // 애니메이션 코드 생략
 }
 
-private func adjustFrameToCenter(for fullText: String) {
+private func adjustTextLayerFrameToCenter(for fullText: String) {
     let lineCount = fullText.components(separatedBy: "\n").count
     let fontHeight = font.capHeight
     let totalTextHeight = fontHeight * CGFloat(lineCount)
@@ -64,10 +64,52 @@ private func adjustFrameToCenter(for fullText: String) {
 #### -> 그러나 Thread 문제는 해결하지 못함
 
 - CATextLayer의 String Property는 Animatable하지 않다
-- 따라서, Layer의 텍스트 변경을 위해서는 Main Thread를 거쳐갈 수밖에 없음
+- Layer의 텍스트 변경을 위해서는 Main Thread를 거쳐갈 수밖에 없음 -> String 프로퍼티 변경해서..? 명확한 원인 파악 필요 <<<
+- Timer를 background에서 돌리더라도 String 변경 시 Main thread를 거쳐야 함 
 
 
 ### Step 2 - Fade In되어 나타나는 텍스트 애니메이션
 
 > 애니메이션과 동시에 유저 인터랙션이 발생할 가능성이 있는 ItemViewController에 한해 Animatable한 속성을 활용한 것으로 변경 
 
+- Opacity 변경 애니메이션 구현
+
+```swift
+func show(text fullText: String, duration: Double=0.8) {
+    textLayer.add(newFadeInAnimation(for: duration), forKey: opacityKey)
+}
+
+private func newFadeInAnimation(for duration: Double) -> CAKeyframeAnimation {
+    let animation = CAKeyframeAnimation(keyPath: opacityKey)
+    animation.duration = duration
+    animation.values = [0.0, 1.0]
+    animation.timingFunction = CAMediaTimingFunction.init(name: .easeOut)
+    return animation
+}
+```
+
+- 텍스트 길이에 따라 font size 조정
+
+```swift
+func show(text fullText: String, duration: Double=0.8) {
+    setTextLayer(with: fullText)
+    // 애니메이션 코드 생략
+}
+
+private func setTextLayer(with text: String) {
+    textLayer.string = text
+    textLayer.fontSize = newFontSize(for: text)
+}
+
+private func newFontSize(for text: String) -> CGFloat {
+    let letterCountsPerLine = text.components(separatedBy: "\n").map { $0.count }
+    let maxLetterCount = letterCountsPerLine.max() ?? 15
+    let newFontSize = textLayer.bounds.width / CGFloat(maxLetterCount)
+    return newFontSize
+}
+```
+
+
+`결과`
+
+<img src=https://user-images.githubusercontent.com/72188416/128119683-3d678c20-d63a-4760-8c24-a1fbc0280043.gif width=300>
