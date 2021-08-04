@@ -113,3 +113,107 @@ private func newFontSize(for text: String) -> CGFloat {
 `결과`
 
 <img src=https://user-images.githubusercontent.com/72188416/128119683-3d678c20-d63a-4760-8c24-a1fbc0280043.gif width=300>
+
+
+### Step 3 - Refactoring
+
+> Text Layer Setting을 담당하는 TextPresentView에서 각 class 분화
+
+- 하나의 CATextLayer를 가지고 있는 `TextPresentView`
+- 파라미터로 받은 텍스트를 Layer를 통해 보여주고, 글자 크기 및 레이어 위치를 조정함
+
+```swift
+class TextPresentView: UIView {
+    
+    private(set) lazy var textLayer: CATextLayer = {
+        let textLayer = CATextLayer()
+        textLayer.font = UIFont(name: Font.joystix, size: 16)
+        textLayer.alignmentMode = .center
+        textLayer.frame = CGRect(origin: .zero, size: layer.bounds.size)
+        textLayer.foregroundColor = defaultTextColor.cgColor
+        layer.addSublayer(textLayer)
+        return textLayer
+    }()
+    
+    private let defaultTextColor = UIColor(named: "digitalgreen") ?? UIColor.green
+    private let defaultLetterCount = 15
+    private let lineSeparator = "\n"
+    
+    func show(text fullText: String) {
+        setTextLayer(with: fullText)
+    }
+    
+    private func setTextLayer(with text: String) {
+        textLayer.string = text
+        textLayer.fontSize = newFontSize(for: text)
+        adjustTextLayerFrameToCenter(for: text)
+    }
+    
+    private func newFontSize(for text: String) -> CGFloat {
+        // 상세 코드 생략
+    }
+    
+    private func adjustTextLayerFrameToCenter(for fullText: String) {
+        // 상세 코드 생략
+    }
+}
+```
+
+- 위의 class를 subclassing하여 각 애니메이션 뷰 생성
+
+```swift
+final class TypeWriterView: TextPresentView {
+
+    private let delayPerLetter: Double = 0.08
+    
+    override func show(text fullText: String) {
+        super.show(text: fullText)
+        startTyping(text: fullText)
+    }
+    
+    private func startTyping(text fullText: String) {
+        let letters = fullText.map { String($0) }
+        
+        (0..<letters.count).forEach { [weak self] count in
+            let currentDelay = delayPerLetter * Double(count)
+            
+            Timer.scheduledTimer(withTimeInterval: currentDelay, repeats: false) { _ in
+                self?.changeText(for: count, with: letters)
+            }
+        }
+    }
+    
+    private func changeText(for count: Int, with letters: [String]) {
+        let currentText = text(for: count, with: letters)
+        textLayer.string = currentText
+    }
+
+    private func text(for currentCount: Int, with letters: [String]) -> String {
+        return (0...currentCount).map { letters[$0] }.joined()
+    }
+}
+```
+
+```swift
+final class FadeInTextView: TextPresentView {
+
+    private let duration: Double = 0.8
+    private let opacityKey = #keyPath(CALayer.opacity)
+
+    override func show(text fullText: String) {
+        super.show(text: fullText)
+        textLayer.add(newFadeInAnimation(for: duration), forKey: opacityKey)
+    }
+
+    private func newFadeInAnimation(for duration: Double) -> CAKeyframeAnimation {
+        let animation = CAKeyframeAnimation(keyPath: opacityKey)
+        animation.duration = duration
+        animation.values = [0.0, 1.0]
+        animation.timingFunction = CAMediaTimingFunction.init(name: .easeOut)
+        return animation
+    }
+}
+```
+
+
+
