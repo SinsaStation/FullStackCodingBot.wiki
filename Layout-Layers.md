@@ -33,8 +33,9 @@ private func resizeTextLayer(with text: String) {
 }
 ```
 
-#### -> viewDidLayoutSubviews 호출 시점을 조정할 수 없음!
+#### -> viewDidLayoutSubviews가 너무 자주 불린다!
 
+- User interaction에 아주 민감하게 반응하여 숨쉬듯 호출된다.
 - Text를 전달인자로 받고 있기 때문에, viewDidLayoutSubviews 메소드의 Text와 다른 Text를 전달하고 싶은 경우 원하지 않는 결과를 얻게될 수 있다.
-  -> 다른 메소드에서 Layer의 Text를 변경하더라도 viewDidLayoutSubviews 호출로 인해 변경되지 않았다.
-- 상위 View의 크기 변화가 감지됐을 때만 Layer 사이즈를 변화시키는 것이 나음
+  -> 다른 메소드에서 Layer의 Text를 다른 것으로 변경하더라도 viewDidLayoutSubviews 호출로 인해 변경되지 않았다.
+- 상위 View의 크기 변화가 감지됐을 때만 Layer 사이즈를 변화시키는 것이 나을 것으로 판단
