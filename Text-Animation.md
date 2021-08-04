@@ -1,4 +1,4 @@
-## 2021-08-04
+## 2021-08-03
 
 by `Song`
 
@@ -12,6 +12,7 @@ by `Song`
 > - CATextLayer를 활용하여 Custom하게 제작
 
 - UIView를 subclassing한 TypeWriterView에 CATextLayer를 활용한 애니메이션 메소드 구현
+- 각 글자마다 타이머 딜레이를 다르게 주어 1글자씩 나타나게 함
 
 ```swift
 func startTyping(text fullText: String, duration: Double) {
@@ -58,4 +59,14 @@ private func adjustFrameToCenter(for fullText: String) {
 
 <img src=https://user-images.githubusercontent.com/72188416/128112394-2ee6c9fc-9b9e-4127-ae9f-92f7672efbb5.gif width=300>
 
+
+#### -> 그러나 Thread 문제는 해결하지 못함
+
+- CATextLayer의 String Property는 Animatable하지 않다
+- 따라서, Layer의 텍스트 변경을 위해서는 Main Thread를 거쳐갈 수밖에 없음
+
+
+### Step 2 - Fade In되어 나타나는 텍스트 애니메이션
+
+> 애니메이션과 동시에 유저 인터랙션이 발생할 가능성이 있는 ItemViewController에 한해 Animatable한 속성을 활용한 것으로 변경 
 
