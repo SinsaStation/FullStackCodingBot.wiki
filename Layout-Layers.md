@@ -45,5 +45,18 @@ private func resizeTextLayer(with text: String) {
 
 by `Song`
 
-### Step 2 - KVO Observer
-> 
+### Step 2 - superview의 bounds 변화 감지
+> RxCocoa 메소드 활용
+
+- Layer의 superview bounds 변화를 감지한다
+- 변화가 있을 때마다 layer의 위치를 재정렬한다
+
+```swift
+// viewDidLoad에서 set up
+private func setInfoViewObserver() {
+    infoView.rx.observe(CGRect.self, "bounds")
+        .subscribe(onNext: { [unowned self ] _ in
+            self.infoView.layoutSubviews(with: Text.shopReset)
+        }).disposed(by: rx.disposeBag)
+}
+```
