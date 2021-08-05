@@ -112,7 +112,3 @@ enum MainSoundEffect: BundlePathIncludable {
     }
 }
 ```
-
-
-### Step 3 - User Default 설정 연동
-> 사용자 설정을 반영한 Sound Control
