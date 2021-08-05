@@ -7,11 +7,11 @@
 
 ## ToDoList
 
-'Seok'
+`Seok`
 - 스토리 구상
 - SettingScene View 변경
 - font: ItemViewController('stacks')
 
-'song'
+`Song`
 - UserDefault와 bgm, sound, vibration연동
 - button asset 변경
