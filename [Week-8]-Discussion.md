@@ -8,21 +8,21 @@
 ## ToDoList
 
 `Seok`
-- 스토리 구상
-- SettingScene View 변경
-- font: ItemViewController('stacks')
-- TransitionStyle
+- [x] 스토리 구상
+- [x] SettingScene View 변경
+- [x] font: ItemViewController('stacks')
+- [x] TransitionStyle
 - Delete Print
-- StoryViewController
+- [x] StoryViewController
 
 `Song`
-- UserDefault와 bgm, sound, vibration연동
-- button asset 변경
-- 타임바 차오르는 애니메이션
-- 피버모드 딜레이 개선
-- 스토리 이미지
+- [x] UserDefault와 bgm, sound, vibration연동
+- [x] button asset 변경
+- [ ] 타임바 차오르는 애니메이션
+- [ ] 피버모드 딜레이 개선
+- [ ] 스토리 이미지
 
 ## 추가 필요 항목
-- 앱 아이콘
-- 런치 스크린
-- 언어 매칭시 코드
+- [ ] 앱 아이콘
+- [ ] 런치 스크린
+- [ ] 언어 매칭시 코드
