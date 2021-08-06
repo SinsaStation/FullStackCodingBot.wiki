@@ -12,7 +12,7 @@
 - [x] SettingScene View 변경
 - [x] font: ItemViewController('stacks')
 - [x] TransitionStyle
-- Delete Print
+- [ ] Delete Print
 - [x] StoryViewController
 
 `Song`
