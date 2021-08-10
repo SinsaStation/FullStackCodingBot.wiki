@@ -11,7 +11,6 @@
 - [Main View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/MainView)
 - [Item View & Logic](https://github.com/SinsaStation/FullStackCodingBot/wiki/ItemView)
 - [Reward & Ads](https://github.com/SinsaStation/FullStackCodingBot/wiki/Reward-&-Ads)
-- [Story](https://github.com/SinsaStation/FullStackCodingBot/wiki/Story)
 
 ## Game Scene
 - [Perspective View & Layer](https://github.com/SinsaStation/FullStackCodingBot/wiki/Perspective-View)
