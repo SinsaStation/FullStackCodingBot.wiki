@@ -19,6 +19,6 @@ seok
 - 언어 매칭 코드
 - 앱아이콘, 런치스크린 (song)
 - 트랜지션 (song)
-- How To (메인 Setting 옆에 Button)
+- How To (메인 Setting 옆에 Button seok) 1/3 -> .bold.
 - 타임바 차오르는 애니메이션
 - 피버모드 딜레이 개선,
