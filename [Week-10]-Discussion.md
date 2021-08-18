@@ -1,6 +1,7 @@
 ## To-do
 - [ ] 크래시 추적 추가 (seok)
 - [ ] Xcode Warning 제거 (seok)
+- [ ] 아이폰 4s 시뮬레이터 확인 (seok)
 - [ ] 버전 업데이트 유저 알림 방식 알아보기 (team)
 - [ ] 게임오버 말풍선 잘리는 현상 수정 (song)
 - [ ] 게임 화면에 High Score 표시 (song)
