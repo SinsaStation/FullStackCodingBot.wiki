@@ -14,6 +14,12 @@
 
 ## Discussion 💬
 
+### After Release
+
+[ver 1.0.4](https://github.com/SinsaStation/FullStackCodingBot/wiki/Version-104-Discussion)
+
+### Before Release
+
 [Aug 18](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-10%5D-Discussion)
 
 [Aug 11](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-9%5D-Discussion)
