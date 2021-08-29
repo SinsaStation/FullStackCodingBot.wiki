@@ -16,7 +16,7 @@
 
 ### After Release
 
-[ver 1.0.4](https://github.com/SinsaStation/FullStackCodingBot/wiki/Version-104-Discussion)
+[Version 1.0.4](https://github.com/SinsaStation/FullStackCodingBot/wiki/Version-104-Discussion)
 
 ### Before Release
 
