@@ -78,8 +78,3 @@ totalAnimationGroup.timingFunction = CAMediaTimingFunction(name: .easeOut)
 
 <img src=https://user-images.githubusercontent.com/72188416/124717645-4ac11180-df40-11eb-8eeb-6a65a95d51b5.gif width=300>
 
-### challenge: Step 3 - 곡선을 그리며 날리기
-
-[심플한 베지어 곡선 미리보기 사이트](https://cubic-bezier.com/#.03,.87,.84,.41)
-
-[심도 깊은 베지어 곡선 미리보기 사이트](https://www.desmos.com/calculator/lvdgnyhkvy?lang=ko)
