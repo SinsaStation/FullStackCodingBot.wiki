@@ -16,6 +16,8 @@
 
 ### After Release
 
+[Version 1.0.5 - Refactoring Week 1](https://github.com/SinsaStation/FullStackCodingBot/wiki/Refactoring-Week.1)
+
 [Version 1.0.4](https://github.com/SinsaStation/FullStackCodingBot/wiki/Version-104-Discussion)
 
 ### Before Release
