@@ -28,7 +28,7 @@
 
 [Aug 5](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-8%5D-Discussion)
 
-[Monthly Review Jul](https://github.com/SinsaStation/FullStackCodingBot/wiki/Monthly-Review)
+[July Monthly Review](https://github.com/SinsaStation/FullStackCodingBot/wiki/Monthly-Review)
 
 [Jul 28](https://github.com/SinsaStation/FullStackCodingBot/wiki/%5BWeek-7%5D-Discussion)
 
